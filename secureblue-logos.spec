@@ -32,7 +32,6 @@ mkdir -p -m0755 %{buildroot}%{_datadir}/anaconda/pixmaps/
 
 mv anaconda/* %{buildroot}%{_datadir}/anaconda/pixmaps/
 mv logos/* %{buildroot}%{_datadir}/pixmaps
-# gnome-control-center hardcodes these .png paths; GTK detects the SVG content
 for logo in fedora_logo_med fedora_whitelogo_med; do
   cp %{buildroot}%{_datadir}/pixmaps/${logo}.svg %{buildroot}%{_datadir}/pixmaps/${logo}.png
 done
