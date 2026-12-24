@@ -3,7 +3,7 @@
 
 Name:           secureblue-logos
 Version:        0.3.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        secureblue logos
 
 License:        Apache 2.0
@@ -32,6 +32,10 @@ mkdir -p -m0755 %{buildroot}%{_datadir}/anaconda/pixmaps/
 
 mv anaconda/* %{buildroot}%{_datadir}/anaconda/pixmaps/
 mv logos/* %{buildroot}%{_datadir}/pixmaps
+# gnome-control-center hardcodes these .png paths; GTK detects the SVG content
+for logo in fedora_logo_med fedora_whitelogo_med; do
+  cp %{buildroot}%{_datadir}/pixmaps/${logo}.svg %{buildroot}%{_datadir}/pixmaps/${logo}.png
+done
 mv icons/*.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps
 mv plymouth/* %{buildroot}%{_datadir}/plymouth/themes/spinner
 for size in 16x16 22x22 24x24 32x32 36x36 48x48 96x96 256x256; do
